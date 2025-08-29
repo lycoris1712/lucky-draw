@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Lucky Draw QR System</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f8f9fb;
+    }
+    .header {
+      background: #2c3e50;
+      color: white;
+      padding: 15px 30px;
+      font-size: 20px;
+    }
+    .container {
+      display: flex;
+      justify-content: space-between;
+      padding: 30px;
+    }
+    .left-panel, .right-panel {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    .left-panel {
+      width: 30%;
+    }
+    .right-panel {
+      width: 65%;
+    }
+    h2 { margin-top: 0; }
+    .input-field {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border-radius: 6px;
+      border: 1px solid #ccc;
+    }
+    .submit-button {
+      display: block;
+      width: 100%;
+      padding: 12px;
+      background: linear-gradient(90deg, #7b2ff7, #f107a3);
+      border: none;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .assignments {
+      margin-top: 20px;
+    }
+    .assignments ul {
+      list-style: none;
+      padding: 0;
+    }
+    .assignments li {
+      margin: 8px 0;
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+    }
+    .badge {
+      background: #27ae60;
+      color: white;
+      border-radius: 50%;
+      padding: 6px 10px;
+      font-size: 12px;
+    }
+    .stats {
+      display: flex;
+      justify-content: space-between;
+      font-size: 14px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="header">🎁 Lucky Draw - QR Code Lottery System</div>
+
+  <div class="container">
+    <!-- Left Panel -->
+    <div class="left-panel">
+      <h2>Join the Draw</h2>
+      <form id="drawForm">
+        <input type="text" id="playerName" class="input-field" placeholder="Enter your name" required>
+        <button type="submit" class="submit-button">Get My Lucky Number 🎲</button>
+      </form>
+      
+      <div class="assignments">
+        <h3>Recent Assignments</h3>
+        <ul id="recentList"></ul>
+      </div>
+    </div>
+
+    <!-- Right Panel -->
+    <div class="right-panel">
+      <div class="stats">
+        <span>Total Participants: <b id="totalPlayers">0</b></span>
+        <span>Available Numbers: <b id="availableNumbers">1201</b></span>
+      </div>
+      <h2>Lucky Numbers (100 - 1300)</h2>
+      <p>Once you join, you’ll be assigned a random number in this range.</p>
+      <h3 id="yourResult" style="color:#2c3e50; margin-top:20px;"></h3>
+    </div>
+  </div>
+
+  <script>
+    let assignedNumbers = [];
+    let totalPlayers = 0;
+
+    document.getElementById("drawForm").addEventListener("submit", function(e){
+      e.preventDefault();
+      let name = document.getElementById("playerName").value;
+
+      // Generate random number between 100 and 1300
+      let number;
+      do {
+        number = Math.floor(Math.random() * (1300 - 100 + 1)) + 100;
+      } while (assignedNumbers.includes(number)); // avoid duplicates
+
+      assignedNumbers.push(number);
+      totalPlayers++;
+
+      // Update stats
+      document.getElementById("totalPlayers").innerText = totalPlayers;
+      document.getElementById("availableNumbers").innerText = 1201 - totalPlayers;
+
+      // Show player result
+      document.getElementById("yourResult").innerText = 
+        "🎉 " + name + ", your Lucky Number is: " + number;
+
+      // Add to recent list
+      let li = document.createElement("li");
+      li.innerHTML = name + " <span class='badge'>" + number + "</span>";
+      document.getElementById("recentList").prepend(li);
+
+      // Clear form
+      document.getElementById("playerName").value = "";
+    });
+  </script>
+
+</body>
+</html>
